@@ -1,0 +1,18 @@
+{
+  "name": "chat-project",
+  "version": "1.0.0",
+  "description": "Real-time chat application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["chat", "realtime", "socket.io"],
+  "author": "Soundous ABDERRAHMANI",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3",
+    "sqlite3": "^5.1.7"
+  }
+}

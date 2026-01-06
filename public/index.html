@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Chat 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>Welcome 🌸</h2>
+            <input type="text" id="username-input" placeholder="Enter a nickname (2-30 chars)">
+            <button onclick="joinChat()">Enter Chat</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Online Users 🌸</h3>
+            <ul id="users-list"></ul>
+            <div id="current-chat-status">Chatting in: <b>Global</b></div>
+            <button onclick="exitPrivateChat()" id="back-global-btn" style="display:none;">Back to Global</button>
+        </div>
+
+        <div class="main-chat">
+            <div class="chat-window" id="chat-window"></div>
+
+            <div class="input-area">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <button class="icon-btn" onclick="document.getElementById('image-input').click()">Image</button>
+                
+                <input type="text" id="msg-input" placeholder="Type a message..." autocomplete="off">
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
