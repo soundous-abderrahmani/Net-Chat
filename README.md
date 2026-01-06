@@ -1,4 +1,4 @@
-# Real-Time Chat Application
+# Net Chat Application
 
 A secure, real-time chat application with public and private messaging, image sharing, and IP display.
 
@@ -47,23 +47,24 @@ http://YOUR_COMPUTER_IP:3000
 ## Project Structure & MVC Architecture
 This project follows the MVC (Model-View-Controller) design pattern to ensure clean separation of concerns:
 
-1. Model (Data Layer)
+ 1. **Model (Data Layer)**
 
-    -`database.js:` ( Database operations) Manages all data interactions. It handles the SQLite database schema, executes SQL queries, and manages message persistence.
+    - database.js: ( Database operations) Manages all data interactions. It handles the SQLite database schema, executes SQL queries, and manages message persistence.
 
-2. View (Presentation Layer)
+ 2. **View (Presentation Layer)**
 
-    -`index.html:` (User interface) Defines the structure of the user interface.
+    - index.html: (User interface) Defines the structure of the user interface.
 
-    -`style.css:` (Styling) Handles the visual styling and responsive layout for mobile/desktop.
+    - style.css: (Styling) Handles the visual styling and responsive layout for mobile/desktop.
 
-    -`client.js:` (Frontend logic) Manages frontend logic, DOM manipulation, and updates the user interface based on real-time events.
+    - client.js: (Frontend logic) Manages frontend logic, DOM manipulation, and updates the user interface based on real-time events.
 
-3. Controller (Logic Layer)
+ 3. **Controller (Logic Layer)**
 
-    -`server.js:` (Main server) Acts as the central controller. It manages WebSocket connections (Socket.io), handles routing, and processes communication between the View (clients) and the Model (database).
+    - server.js: (Main server) Acts as the central controller. It manages WebSocket connections (Socket.io), handles routing, and processes communication between the View (clients) and the Model (database).
 
-    -`security.js:` (Security functions) A middleware helper that validates inputs and sanitizes data before it reaches the controller logic.
+    - security.js: (Security functions) A middleware helper that validates inputs and sanitizes data before it reaches the controller logic.
+
 
 
 ## Security
