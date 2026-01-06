@@ -2,7 +2,7 @@ const express = require('express');
 const http = require('http');
 const { Server } = require("socket.io");
 const Database = require('./database');
-const Security = require('./security'); // Make sure you have security.js file!
+const Security = require('./security'); 
 const path = require('path');
 
 const app = express();
@@ -19,14 +19,12 @@ io.on('connection', (socket) => {
     if (clientIp.startsWith("::ffff:")) clientIp = clientIp.substr(7);
 
     socket.on('join', (username) => {
-        // 1. Validation
         const validUsername = Security.validateUsername(username);
         if (!validUsername) {
             socket.emit('error', 'Invalid username (2-30 chars)');
             return;
         }
 
-        // 2. Duplicate Check
         const existingUser = Object.values(connectedUsers).find(u => u.username === validUsername);
         if (existingUser) {
             socket.emit('nameExists', 'Username taken. Choose another.');
@@ -39,7 +37,6 @@ io.on('connection', (socket) => {
 
         io.emit('updateUserList', Object.values(connectedUsers).map(Security.sanitizeUser));
         
-        // 3. Send History
         Database.getRecentMessages((msgs) => {
             socket.emit('loadHistory', msgs);
         });
@@ -49,7 +46,6 @@ io.on('connection', (socket) => {
         });
     });
 
-    // --- Private Chat Logic ---
     socket.on('requestPrivateChat', (targetUser) => {
         const targetSocketId = Object.keys(connectedUsers).find(id => connectedUsers[id].username === targetUser);
         if (targetSocketId) {
@@ -85,18 +81,17 @@ io.on('connection', (socket) => {
         }
     });
 
-    // --- Messages ---
     socket.on('chatMessage', (data) => {
         const sanitizedContent = Security.validateMessage(data.content, data.type);
         if (!sanitizedContent) return;
 
-        const timestamp = new Date().toISOString(); // GENERATE TIME HERE
+        const timestamp = new Date().toISOString(); 
 
         const msgData = {
             username: Security.escapeHTML(socket.username),
             content: sanitizedContent,
             type: data.type,
-            timestamp: timestamp // Send to Client
+            timestamp: timestamp 
         };
 
         if (data.toUser) {
@@ -106,7 +101,6 @@ io.on('connection', (socket) => {
                 io.to(targetSocketId).emit('privateMessage', { ...msgData, fromUser: socket.username });
             }
         } else {
-            // UPDATED: Pass timestamp to DB
             Database.saveMessage(socket.username, sanitizedContent, data.type, false, timestamp);
             io.emit('message', msgData);
         }

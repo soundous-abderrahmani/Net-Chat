@@ -5,7 +5,6 @@ let currentPrivateUser = null;
 let pendingIncomingRequests = []; 
 let globalUsers = [];
 
-// DOM Elements
 const chatWindow = document.getElementById('chat-window');
 const userList = document.getElementById('users-list');
 const msgInput = document.getElementById('msg-input');
@@ -15,7 +14,6 @@ const backBtn = document.getElementById('back-global-btn');
 const loginScreen = document.getElementById('login-screen');
 const usernameInput = document.getElementById('username-input');
 
-// --- ENTER KEY FIX ---
 msgInput.addEventListener("keypress", function(event) {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -123,7 +121,7 @@ socket.on('privateMessage', (msg) => {
 });
 
 socket.on('loadHistory', (msgs) => {
-    loginScreen.style.display = 'none'; // Success!
+    loginScreen.style.display = 'none'; 
     if(!currentPrivateUser) {
         chatWindow.innerHTML = ''; 
         msgs.forEach(msg => appendMessage(msg, 'global'));
@@ -152,7 +150,6 @@ function appendMessage(msg, scope) {
     const isMe = msg.username === myUsername;
     div.className = `message ${isMe ? 'my-msg' : 'other-msg'} ${scope === 'private' ? 'private-msg' : ''}`;
     
-    // Store timestamp for cleanup
     div.dataset.time = msg.timestamp || new Date().toISOString();
 
     let content = msg.type === 'image' ? `<img src="${msg.content}">` : `<span>${msg.content}</span>`;
@@ -161,7 +158,6 @@ function appendMessage(msg, scope) {
     chatWindow.appendChild(div);
     chatWindow.scrollTop = chatWindow.scrollHeight;
 
-    // FIFO: Max 20
     while (chatWindow.children.length > 20) {
         chatWindow.removeChild(chatWindow.firstChild);
     }
@@ -195,7 +191,6 @@ document.getElementById('image-input').addEventListener('change', function() {
     this.value = '';
 });
 
-// Visual Cleanup
 setInterval(() => {
     const messages = chatWindow.children;
     const now = new Date();
@@ -204,7 +199,6 @@ setInterval(() => {
         if(!div.dataset.time) continue;
         const msgTime = new Date(div.dataset.time);
         
-        // 5 Minutes check
         if ((now - msgTime) / 1000 / 60 >= 5) {
             div.remove();
         }

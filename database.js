@@ -31,7 +31,6 @@ const Database = {
         stmt.finalize();
     },
 
-    // UPDATED: Now accepts 'timestamp' to ensure ISO format
     saveMessage: (username, content, type, isPrivate, timestamp) => {
         const stmt = db.prepare("INSERT INTO messages (username, content, type, is_private, timestamp) VALUES (?, ?, ?, ?, ?)");
         stmt.run(username, content, type, isPrivate ? 1 : 0, timestamp, function(err) {
@@ -41,12 +40,10 @@ const Database = {
     },
 
     cleanupMessages: () => {
-        // Delete older than 5 minutes (Using SQLite modifier to read the ISO string)
         db.run("DELETE FROM messages WHERE datetime(timestamp) <= datetime('now', '-5 minutes')");
     },
 
     getRecentMessages: (callback) => {
-        // STRICT FILTER: Last 20 messages AND newer than 5 mins
         const sql = `
             SELECT * FROM (
                 SELECT * FROM messages 
